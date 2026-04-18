@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Edit Staff Member</h2>
+<form method="POST">
+    <div>
+        <label>Name:</label>
+        <input type="text" name="name" value="{{ staff.name }}" required>
+    </div>
+    <div>
+        <label>Designation:</label>
+        <input type="text" name="designation" value="{{ staff.designation }}">
+    </div>
+    <div>
+        <label>Salary:</label>
+        <input type="number" step="0.01" name="salary" value="{{ staff.salary }}">
+    </div>
+    <button type="submit" class="btn btn-edit">Update Staff Member</button>
+    <a href="{{ url_for('view_staff') }}" class="btn">Cancel</a>
+</form>
+{% endblock %}

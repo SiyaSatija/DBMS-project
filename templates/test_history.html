@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Patient Test History</h2>
+<form method="POST">
+    <div>
+        <label>Enter Patient ID:</label>
+        <input type="number" name="patient_id" placeholder="e.g. 101" required>
+    </div>
+    <button type="submit" class="btn btn-search">View History</button>
+</form>
+
+{% if history %}
+<h3>Test History for Patient #{{ p_id }}:</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Test Name</th>
+            <th>Result</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in history %}
+        <tr>
+            <td>{{ record.test_name }}</td>
+            <td>{{ record.result }}</td>
+            <td>{{ record.test_date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% elif request.method == 'POST' %}
+<p>No test history found for this Patient ID.</p>
+{% endif %}
+{% endblock %}

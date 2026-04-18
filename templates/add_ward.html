@@ -1,0 +1,37 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Add New Ward</h2>
+<form method="POST">
+    <div>
+        <label>Ward No:</label>
+        <input type="number" name="ward_no" required>
+    </div>
+    <div>
+        <label>Ward Type:</label>
+        <input type="text" name="ward_type" placeholder="e.g. ICU, General, Emergency">
+    </div>
+    <div>
+        <label>Floor No:</label>
+        <input type="number" name="floor_no">
+    </div>
+    <div>
+        <label>Ward Capacity:</label>
+        <input type="number" name="ward_capacity">
+    </div>
+    <div>
+        <label>Status:</label>
+        <select name="status">
+            <option value="Available">Available</option>
+            <option value="Full">Full</option>
+            <option value="Under Maintenance">Under Maintenance</option>
+        </select>
+    </div>
+    <div>
+        <label>Department ID:</label>
+        <input type="number" name="dept_id" required>
+    </div>
+    <button type="submit" class="btn btn-add">Save Ward</button>
+    <a href="{{ url_for('view_wards') }}" class="btn">Cancel</a>
+</form>
+{% endblock %}

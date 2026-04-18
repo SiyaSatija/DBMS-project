@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 40px;">
+    <h2>Welcome Back, Admin</h2>
+    <p style="color: var(--text-muted);">Manage your hospital departments and records from one central dashboard.</p>
+</div>
+
+<div class="dashboard-grid">
+    <div class="card" onclick="location.href='{{ url_for('view_patients') }}'">
+        <span class="icon">📋</span>
+        <a href="{{ url_for('view_patients') }}">Patient Registry</a>
+    </div>
+    <div class="card" onclick="location.href='{{ url_for('view_staff') }}'">
+        <span class="icon">🤝</span>
+        <a href="{{ url_for('view_staff') }}">Medical Staff</a>
+    </div>
+    <div class="card" onclick="location.href='{{ url_for('view_wards') }}'">
+        <span class="icon">🏘️</span>
+        <a href="{{ url_for('view_wards') }}">Hospital Wards</a>
+    </div>
+    <div class="card" onclick="location.href='{{ url_for('add_patient') }}'">
+        <span class="icon">➕</span>
+        <a href="{{ url_for('add_patient') }}">New Admission</a>
+    </div>
+    <div class="card" onclick="location.href='{{ url_for('search_patient') }}'">
+        <span class="icon">🔍</span>
+        <a href="{{ url_for('search_patient') }}">Search Patients</a>
+    </div>
+    <div class="card" onclick="location.href='{{ url_for('search_staff') }}'">
+        <span class="icon">🔎</span>
+        <a href="{{ url_for('search_staff') }}">Search Staff</a>
+    </div>
+    <div class="card" onclick="location.href='{{ url_for('test_history') }}'">
+        <span class="icon">🔬</span>
+        <a href="{{ url_for('test_history') }}">Test History</a>
+    </div>
+</div>
+{% endblock %}

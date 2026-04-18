@@ -1,0 +1,43 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Universal Staff Search</h2>
+<p>Search by Name, Staff ID, Designation, Qualification, or Gender.</p>
+<form method="POST">
+    <div>
+        <label>Search Term:</label>
+        <input type="text" name="query" value="{{ query }}" placeholder="Search staff members..." required>
+    </div>
+    <button type="submit" class="btn btn-search">Search Staff</button>
+</form>
+
+{% if staff_members %}
+<h3>Search Results:</h3>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Qualification</th>
+            <th>Gender</th>
+            <th>Designation</th>
+            <th>Joining Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for staff in staff_members %}
+        <tr>
+            <td>{{ staff.staff_id }}</td>
+            <td>{{ staff.name }}</td>
+            <td>{{ staff.qualification }}</td>
+            <td>{{ staff.gender }}</td>
+            <td>{{ staff.designation }}</td>
+            <td>{{ staff.date_of_joining }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% elif request.method == 'POST' %}
+<p>No staff members found for "{{ query }}".</p>
+{% endif %}
+{% endblock %}

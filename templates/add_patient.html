@@ -1,0 +1,41 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Add New Patient</h2>
+<form method="POST">
+    <div>
+        <label>Patient ID:</label>
+        <input type="number" name="patient_id" required>
+    </div>
+    <div>
+        <label>Name:</label>
+        <input type="text" name="name" required>
+    </div>
+    <div>
+        <label>Sex (M/F):</label>
+        <select name="sex">
+            <option value="M">Male</option>
+            <option value="F">Female</option>
+            <option value="O">Other</option>
+        </select>
+    </div>
+    <div>
+        <label>Age:</label>
+        <input type="number" name="age">
+    </div>
+    <div>
+        <label>Disease:</label>
+        <input type="text" name="disease" required>
+    </div>
+    <div>
+        <label>Address:</label>
+        <textarea name="address"></textarea>
+    </div>
+    <div>
+        <label>Date of Admission:</label>
+        <input type="date" name="date_of_admission" required>
+    </div>
+    <button type="submit" class="btn btn-add">Save Patient</button>
+    <a href="{{ url_for('view_patients') }}" class="btn">Cancel</a>
+</form>
+{% endblock %}

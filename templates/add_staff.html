@@ -1,0 +1,49 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Add New Staff Member</h2>
+<form method="POST">
+    <div>
+        <label>Staff ID:</label>
+        <input type="number" name="staff_id" required>
+    </div>
+    <div>
+        <label>Name:</label>
+        <input type="text" name="name" required>
+    </div>
+    <div>
+        <label>Address:</label>
+        <input type="text" name="address">
+    </div>
+    <div>
+        <label>Qualification:</label>
+        <input type="text" name="qualification">
+    </div>
+    <div>
+        <label>Date of Joining:</label>
+        <input type="date" name="date_of_joining" required>
+    </div>
+    <div>
+        <label>Salary:</label>
+        <input type="number" step="0.01" name="salary">
+    </div>
+    <div>
+        <label>Gender (M/F/O):</label>
+        <select name="gender">
+            <option value="M">Male</option>
+            <option value="F">Female</option>
+            <option value="O">Other</option>
+        </select>
+    </div>
+    <div>
+        <label>Designation:</label>
+        <input type="text" name="designation" placeholder="e.g. Doctor, Nurse, Admin">
+    </div>
+    <div>
+        <label>Department ID:</label>
+        <input type="number" name="dept_id" required>
+    </div>
+    <button type="submit" class="btn btn-add">Save Staff Member</button>
+    <a href="{{ url_for('view_staff') }}" class="btn">Cancel</a>
+</form>
+{% endblock %}
